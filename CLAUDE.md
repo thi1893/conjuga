@@ -5,7 +5,7 @@ App web (estilo Duolingo) para o Thiago treinar conjugação em espanhol: **pres
 ## Estrutura
 - **Arquivo único:** `index.html` — HTML + CSS + JS embutidos, sem build, sem dependências externas (só Google Fonts via CDN). Todo o estado do projeto está aqui dentro.
 - Para visualizar: basta abrir `index.html` no Chrome e atualizar a página após cada edição. (Opcional: `python3 -m http.server` na pasta e abrir localhost.)
-- **Publicado em:** https://thiagocorredato.github.io/conjuga — sempre que quiser publicar uma nova versão, diga "publica a nova versão".
+- **Publicado em:** https://thi1893.github.io/conjuga — sempre que quiser publicar uma nova versão, diga "publica a nova versão".
 
 ## Origem dos dados
 Os verbos vêm do caderno de espanhol do Thiago (planilha "ESPAÑOL THIAGO" no Google Drive — abas PRESENTE, GERUNDIO, PASADO CERCANO = indefinido, PASADO LEJANO = imperfecto, FUTURO, PASADO ESPAÑOL = perfecto) e do documento de aulas "ESPAÑOL THIAGO RODRIGUES". As conjugações foram revisadas e corrigidas (a planilha tinha typos como "hisiste" → `hiciste`, "ahoramos" → `ahorramos`, "se cayo" → `se cayó`). Sempre manter as formas **corretas** do espanhol, mesmo que a planilha tenha erro.
