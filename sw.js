@@ -1,4 +1,5 @@
-const CACHE = 'conjuga-v1';
+// Troque o número ao publicar mudanças em ícones/manifest (o index.html já atualiza sozinho).
+const CACHE = 'conjuga-v2';
 const FILES = [
   '/conjuga/',
   '/conjuga/index.html',
@@ -23,7 +24,27 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request))
-  );
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html');
+
+  if (isPage) {
+    // Página: busca sempre a versão nova na internet; usa a cópia salva só se estiver offline.
+    e.respondWith(
+      fetch(req, {cache: 'no-store'})
+        .then(res => {
+          if (res.ok && url.origin === location.origin) {
+            const copy = res.clone();
+            caches.open(CACHE).then(c => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then(r => r || caches.match('/conjuga/index.html')))
+    );
+    return;
+  }
+
+  // Ícones e demais arquivos: cópia salva primeiro (rápido), internet se não tiver.
+  e.respondWith(caches.match(req).then(r => r || fetch(req)));
 });

@@ -390,6 +390,70 @@
   @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-9px);}40%{transform:translateX(8px);}60%{transform:translateX(-6px);}80%{transform:translateX(5px);}}
   .shake{animation:shake .4s ease;}
   .footer-note{text-align:center;font-size:.72rem;color:var(--ink-soft);margin-top:16px;font-weight:600;}
+  /* ---------- NOVOS TEMPOS (imperfecto, perfecto, pluscuamperfecto, futuro) ---------- */
+  :root{
+    --rose-dk:#B42335;
+    --green:#15803D; --green-dk:#0F5E2C;
+    --plum:#A21CAF;  --plum-dk:#7E1689;
+    --sky:#0369A1;   --sky-dk:#075985;
+  }
+  .opt[aria-pressed="true"].rose{border-color:var(--rose);background:rgba(225,75,90,.12);color:var(--rose-dk);}
+  .opt[aria-pressed="true"].green{border-color:var(--green);background:rgba(21,128,61,.12);color:var(--green-dk);}
+  .opt[aria-pressed="true"].plum{border-color:var(--plum);background:rgba(162,28,175,.12);color:var(--plum-dk);}
+  .opt[aria-pressed="true"].sky{border-color:var(--sky);background:rgba(3,105,161,.12);color:var(--sky-dk);}
+  #tenseOpts{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;}
+  #tenseOpts .opt{min-width:0;padding:8px 6px;font-size:.84rem;}
+  #tenseOpts .opt small{display:block;font-weight:600;font-size:.7rem;opacity:.65;margin-top:1px;}
+
+  /* abas da teoria roláveis (7 tempos) */
+  #theory .tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  #theory .tabs::-webkit-scrollbar{display:none;}
+  #theory .tab-btn{flex:1 0 auto;white-space:nowrap;padding:10px 12px;}
+  .tab-btn.tr[aria-pressed="true"]{color:var(--rose-dk);}
+  .tab-btn.tv[aria-pressed="true"]{color:var(--green-dk);}
+  .tab-btn.tl[aria-pressed="true"]{color:var(--plum-dk);}
+  .tab-btn.tf[aria-pressed="true"]{color:var(--sky-dk);}
+
+  /* tema genérico por tempo: cada aba nova define --tc / --tc-dk / --tc-bg / --tc-bd */
+  #thImp{--tc:var(--rose);--tc-dk:var(--rose-dk);--tc-bg:rgba(225,75,90,.08);--tc-bd:rgba(225,75,90,.3);}
+  #thPerf{--tc:var(--green);--tc-dk:var(--green-dk);--tc-bg:rgba(21,128,61,.08);--tc-bd:rgba(21,128,61,.3);}
+  #thPlus{--tc:var(--plum);--tc-dk:var(--plum-dk);--tc-bg:rgba(162,28,175,.07);--tc-bd:rgba(162,28,175,.28);}
+  #thFut{--tc:var(--sky);--tc-dk:var(--sky-dk);--tc-bg:rgba(3,105,161,.08);--tc-bd:rgba(3,105,161,.28);}
+  .thx .th-title::before{background:var(--tc);}
+  .thx .rulecard .lab{color:var(--tc-dk);width:auto;min-width:54px;max-width:86px;line-height:1.15;}
+  .thx .rulecard .desc .end{color:var(--tc);}
+  .thx .chips span{background:var(--tc-bg);color:var(--tc-dk);border-color:var(--tc-bd);}
+  .thx .exlist li{border-left-color:var(--tc);}
+  .thx .exlist li b{color:var(--tc-dk);}
+  .thx .callout{background:var(--tc-bg);border-color:var(--tc-bd);}
+  .thx .callout b{color:var(--tc-dk);}
+  .thx .formula{background:var(--tc-bg);border-color:var(--tc-bd);}
+  .thx .formula .arrow{color:var(--tc);}
+  .thx .formula .res{color:var(--tc-dk);}
+  .thx .uso .ut,.thx .uso .ux em{color:var(--tc-dk);}
+  .thx .ttable td em{font-style:normal;color:var(--tc);}
+  .thx .th-intro b{color:var(--tc-dk);}
+
+  /* particípios irregulares */
+  .partgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;}
+  .partgrid div{display:flex;justify-content:space-between;gap:6px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:700;font-size:.86rem;}
+  .partgrid div span{color:var(--ink-soft);}
+  .partgrid div b{font-family:"Fraunces",serif;color:var(--tc-dk);}
+  .partgroup{font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:10px 0 6px;}
+
+  /* linha do tempo (pluscuamperfecto) */
+  .timeline{position:relative;margin:6px 4px 4px;padding:34px 0 30px;}
+  .timeline .tl-line{position:absolute;left:0;right:0;top:50%;height:3px;background:var(--ink);border-radius:2px;}
+  .timeline .tl-pt{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;}
+  .timeline .tl-pt i{width:13px;height:13px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px currentColor;background:currentColor;}
+  .timeline .tl-pt b{position:absolute;white-space:nowrap;font-size:.8rem;font-weight:900;}
+  .timeline .tl-pt.up b{bottom:18px;} .timeline .tl-pt.dn b{top:18px;}
+  .timeline .tl-end{position:absolute;bottom:0;font-size:.66rem;font-weight:900;letter-spacing:.1em;color:var(--ink-soft);}
+
+  /* card do jogo para os novos tempos */
+  .x-target .pron{background:linear-gradient(180deg,var(--tc),var(--tc-dk));}
+  .x-target .field:focus{border-color:var(--tc);box-shadow:0 0 0 4px var(--tc-bg);}
+  .mi .tag{font-size:.66rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-left:4px;}
 </style>
 </head>
 <body>
@@ -418,10 +482,14 @@
     <div class="opt-group">
       <h3>Tempo verbal</h3>
       <div class="opts" id="tenseOpts">
-        <button class="opt" data-tense="pres" aria-pressed="false">Presente</button>
-        <button class="opt blue" data-tense="indef" aria-pressed="true">Pretérito indefinido</button>
-        <button class="opt teal" data-tense="ger" aria-pressed="false">Gerundio</button>
-        <button class="opt amber" data-tense="mix" aria-pressed="false">Misto</button>
+        <button class="opt" data-tense="pres" aria-pressed="false">Presente <small>(canto)</small></button>
+        <button class="opt teal" data-tense="ger" aria-pressed="false">Gerundio <small>(cantando)</small></button>
+        <button class="opt blue" data-tense="indef" aria-pressed="true">Indefinido <small>(canté)</small></button>
+        <button class="opt rose" data-tense="imp" aria-pressed="false">Imperfecto <small>(cantaba)</small></button>
+        <button class="opt green" data-tense="perf" aria-pressed="false">Perfecto <small>(he cantado)</small></button>
+        <button class="opt plum" data-tense="plus" aria-pressed="false">Pluscuamp. <small>(había cantado)</small></button>
+        <button class="opt sky" data-tense="fut" aria-pressed="false">Futuro <small>(cantaré)</small></button>
+        <button class="opt amber" data-tense="mix" aria-pressed="false">Misto <small>(todos)</small></button>
       </div>
     </div>
 
@@ -541,8 +609,12 @@
     </div>
     <div class="tabs">
       <button class="tab-btn tp" data-tab="pres" aria-pressed="false">Presente</button>
-      <button class="tab-btn ti" data-tab="indef" aria-pressed="true">Indefinido</button>
       <button class="tab-btn tg" data-tab="ger" aria-pressed="false">Gerundio</button>
+      <button class="tab-btn ti" data-tab="indef" aria-pressed="true">Indefinido</button>
+      <button class="tab-btn tr" data-tab="imp" aria-pressed="false">Imperfecto</button>
+      <button class="tab-btn tv" data-tab="perf" aria-pressed="false">Perfecto</button>
+      <button class="tab-btn tl" data-tab="plus" aria-pressed="false">Pluscuamp.</button>
+      <button class="tab-btn tf" data-tab="fut" aria-pressed="false">Futuro</button>
     </div>
 
     <!-- PRESENTE THEORY -->
@@ -686,6 +758,18 @@
       </div>
 
       <div class="th-block">
+        <div class="th-title">Grupos de irregulares</div>
+        <div class="rulecards">
+          <div class="rulecard"><span class="lab">→ Y</span><span class="desc">Doble vocal, <b>só na 3ª pessoa</b>: leer → <span class="end">leyó, leyeron</span> · construir → <span class="end">construyó</span></span></div>
+          <div class="rulecard"><span class="lab">→ J</span><span class="desc">-UCIR, <b>todas as pessoas</b>: producir → <span class="end">produje, produjo, produjeron</span> (conducir, traducir, reducir…)</span></div>
+          <div class="rulecard"><span class="lab">o → u</span><span class="desc">-IR, <b>só na 3ª pessoa</b>: dormir → <span class="end">durmió, durmieron</span> · morir → <span class="end">murió</span></span></div>
+          <div class="rulecard"><span class="lab">e → i</span><span class="desc">-IR, <b>só na 3ª pessoa</b>: pedir → <span class="end">pidió, pidieron</span> (sentir, seguir, elegir, vestir, preferir…)</span></div>
+          <div class="rulecard"><span class="lab">→ P</span><span class="desc">saber → <span class="end">supe</span> · caber → <span class="end">cupe</span> (todas as pessoas)</span></div>
+          <div class="rulecard"><span class="lab">HUBO</span><span class="desc">haber = "houve": <span class="end">hubo</span> un fraude · <span class="end">hubo</span> mucho tráfico</span></div>
+        </div>
+      </div>
+
+      <div class="th-block">
         <div class="th-title">Marcadores temporales</div>
         <div class="chips">
           <span>ayer</span><span>anteayer</span><span>anoche</span><span>la semana pasada</span><span>en 2020</span><span>entonces</span><span>el año pasado</span><span>hace dos días</span><span>un día</span>
@@ -785,6 +869,289 @@
 
       <div class="th-block">
         <div class="callout g">💡 <b>Lembre-se:</b> o gerundio é sempre <b>invariável</b> (não muda). Quem muda é o verbo <b>estar</b>. Dica de memória: <b>AR → ando · ER → iendo · IR → iendo</b>.</div>
+      </div>
+    </div>
+
+    <!-- IMPERFECTO THEORY -->
+    <div id="thImp" class="thx hidden">
+      <p class="th-intro">O <b>pretérito imperfecto</b> descreve o passado: <b>hábitos</b>, <b>descrições</b> e ações <b>em andamento</b> — o "cenário" da história. Equivale ao "eu cantava" do português.</p>
+
+      <div class="th-block">
+        <div class="th-title">Conjugación regular</div>
+        <table class="ttable">
+          <thead><tr><th>Pron.</th><th>amar</th><th>comer</th><th>dormir</th></tr></thead>
+          <tbody>
+            <tr><th>yo</th><td>am<em>aba</em></td><td>com<em>ía</em></td><td>dorm<em>ía</em></td></tr>
+            <tr><th>tú / vos</th><td>am<em>abas</em></td><td>com<em>ías</em></td><td>dorm<em>ías</em></td></tr>
+            <tr><th>él / ella / usted</th><td>am<em>aba</em></td><td>com<em>ía</em></td><td>dorm<em>ía</em></td></tr>
+            <tr><th>nosotros</th><td>am<em>ábamos</em></td><td>com<em>íamos</em></td><td>dorm<em>íamos</em></td></tr>
+            <tr><th>vosotros</th><td>am<em>abais</em></td><td>com<em>íais</em></td><td>dorm<em>íais</em></td></tr>
+            <tr><th>ellos / ustedes</th><td>am<em>aban</em></td><td>com<em>ían</em></td><td>dorm<em>ían</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">¿Cómo se forma? (terminaciones)</div>
+        <div class="rulecards">
+          <div class="rulecard"><span class="lab">-AR</span><span class="desc"><b>amar</b> → <span class="end">-aba, -abas, -aba, -ábamos, -abais, -aban</span></span></div>
+          <div class="rulecard"><span class="lab">-ER/-IR</span><span class="desc"><b>comer · dormir</b> → <span class="end">-ía, -ías, -ía, -íamos, -íais, -ían</span></span></div>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Solo 3 irregulares</div>
+        <div class="scroll-x">
+          <table class="ttable">
+            <thead><tr><th>Verbo</th><th>yo</th><th>tú</th><th>él/ella</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr></thead>
+            <tbody>
+              <tr><th>ser</th><td>era</td><td>eras</td><td>era</td><td>éramos</td><td>erais</td><td>eran</td></tr>
+              <tr><th>ir</th><td>iba</td><td>ibas</td><td>iba</td><td>íbamos</td><td>ibais</td><td>iban</td></tr>
+              <tr><th>ver</th><td>veía</td><td>veías</td><td>veía</td><td>veíamos</td><td>veíais</td><td>veían</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scroll-hint">← deslize para ver todas as colunas →</div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Usos principales</div>
+        <div class="uso"><span class="ic">🔁</span><div><div class="ut">Hábitos no passado</div><div class="ux">De pequeño <em>jugaba</em> al fútbol todos los días.</div><div class="upt">Quando criança, eu jogava futebol todos os dias.</div></div></div>
+        <div class="uso"><span class="ic">🖼️</span><div><div class="ut">Descrições (pessoas, lugares, idade, hora)</div><div class="ux">Yo <em>era</em> rubio y <em>usaba</em> gafas.</div><div class="upt">Eu era loiro e usava óculos.</div></div></div>
+        <div class="uso"><span class="ic">⏳</span><div><div class="ut">Ação em andamento (o cenário)</div><div class="ux"><em>Llovía</em> cuando salí de casa.</div><div class="upt">Chovia quando saí de casa.</div></div></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Marcadores temporales</div>
+        <div class="chips">
+          <span>antes</span><span>siempre</span><span>a menudo</span><span>todos los días</span><span>normalmente</span><span>de pequeño</span><span>cuando era niño</span><span>mientras</span><span>en aquella época</span>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Ejemplos · ¿Cómo era tu vida en 2026?</div>
+        <ul class="exlist">
+          <li>En 2026 <b>vivía</b> en São Paulo.<span>Em 2026 eu morava em São Paulo.</span></li>
+          <li><b>Trabajaba</b> en un banco que <b>estaba</b> muy cerca de mi casa.<span>Eu trabalhava num banco que ficava muito perto de casa.</span></li>
+          <li>Todos los martes <b>iba</b> a casa de mis padres.<span>Toda terça eu ia à casa dos meus pais.</span></li>
+          <li>Algunos lunes <b>jugaba</b> pádel por la noche.<span>Algumas segundas eu jogava padel à noite.</span></li>
+          <li>No <b>vivíamos</b> juntos, pero nos <b>veíamos</b> los fines de semana.<span>Não morávamos juntos, mas nos víamos nos fins de semana.</span></li>
+        </ul>
+      </div>
+
+      <div class="th-block">
+        <div class="callout">
+          💡 <b>Indefinido × Imperfecto:</b> o indefinido conta a ação <b>concluída</b> (Ayer <b>comí</b> pizza); o imperfecto pinta o <b>hábito ou cenário</b> (Antes <b>comía</b> pizza todos los viernes). Juntos: Cuando <b>llegué</b>, <b>llovía</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- PRETÉRITO PERFECTO THEORY -->
+    <div id="thPerf" class="thx hidden">
+      <p class="th-intro">O <b>pretérito perfecto</b> (o "pasado cercano" da Espanha) fala de ações passadas <b>ligadas ao presente</b> — hoje, esta semana, este ano — e de <b>experiências de vida</b>. Equivale ao "eu tenho feito / já fiz".</p>
+
+      <div class="th-block">
+        <div class="th-title">Fórmula</div>
+        <div class="formula"><span class="chip">HABER (presente)</span><span class="arrow">+</span><span class="chip">PARTICIPIO</span><span class="arrow">→</span><span class="res">he habl<u>ado</u></span></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Haber en presente</div>
+        <table class="ttable">
+          <thead><tr><th>Pron.</th><th>haber</th><th>ejemplo</th></tr></thead>
+          <tbody>
+            <tr><th>yo</th><td><em>he</em></td><td>he hablado</td></tr>
+            <tr><th>tú / vos</th><td><em>has</em></td><td>has comido</td></tr>
+            <tr><th>él / ella / usted</th><td><em>ha</em></td><td>ha vivido</td></tr>
+            <tr><th>nosotros</th><td><em>hemos</em></td><td>hemos hecho</td></tr>
+            <tr><th>vosotros</th><td><em>habéis</em></td><td>habéis visto</td></tr>
+            <tr><th>ellos / ustedes</th><td><em>han</em></td><td>han dicho</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Participios regulares</div>
+        <div class="rulecards">
+          <div class="rulecard"><span class="lab">-AR</span><span class="desc"><b>hablar</b> → habl<span class="end">ado</span></span></div>
+          <div class="rulecard"><span class="lab">-ER</span><span class="desc"><b>comer</b> → com<span class="end">ido</span> · leer → le<span class="end">ído</span></span></div>
+          <div class="rulecard"><span class="lab">-IR</span><span class="desc"><b>vivir</b> → viv<span class="end">ido</span> · oír → o<span class="end">ído</span></span></div>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Participios irregulares</div>
+        <div class="partgroup">-ERTO</div>
+        <div class="partgrid"><div><span>abrir</span><b>abierto</b></div><div><span>cubrir</span><b>cubierto</b></div><div><span>descubrir</span><b>descubierto</b></div><div><span>morir</span><b>muerto</b></div></div>
+        <div class="partgroup">-ECHO / -ICHO</div>
+        <div class="partgrid"><div><span>hacer</span><b>hecho</b></div><div><span>deshacer</span><b>deshecho</b></div><div><span>decir</span><b>dicho</b></div></div>
+        <div class="partgroup">-PUESTO</div>
+        <div class="partgrid"><div><span>poner</span><b>puesto</b></div><div><span>exponer</span><b>expuesto</b></div><div><span>oponer</span><b>opuesto</b></div></div>
+        <div class="partgroup">-ELTO</div>
+        <div class="partgrid"><div><span>volver</span><b>vuelto</b></div><div><span>devolver</span><b>devuelto</b></div><div><span>resolver</span><b>resuelto</b></div></div>
+        <div class="partgroup">-ISTO · -ITO · -OTO</div>
+        <div class="partgrid"><div><span>ver</span><b>visto</b></div><div><span>prever</span><b>previsto</b></div><div><span>escribir</span><b>escrito</b></div><div><span>describir</span><b>descrito</b></div><div><span>romper</span><b>roto</b></div></div>
+        <div class="partgroup">Dobles participios (os dois valem)</div>
+        <div class="partgrid"><div><span>freír</span><b>freído / frito</b></div><div><span>imprimir</span><b>imprimido / impreso</b></div><div><span>proveer</span><b>proveído / provisto</b></div></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Usos principales</div>
+        <div class="uso"><span class="ic">📆</span><div><div class="ut">Passado ligado ao presente</div><div class="ux">Este año <em>he estudiado</em> mucho español.</div><div class="upt">Este ano eu estudei muito espanhol.</div></div></div>
+        <div class="uso"><span class="ic">🌎</span><div><div class="ut">Experiências ("alguma vez")</div><div class="ux">¿Alguna vez <em>has estado</em> en Perú?</div><div class="upt">Você já esteve no Peru alguma vez?</div></div></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Marcadores temporales</div>
+        <div class="chips">
+          <span>hoy</span><span>esta mañana</span><span>esta semana</span><span>este año</span><span>ya</span><span>todavía no</span><span>alguna vez</span><span>nunca</span><span>últimamente</span>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Ejemplos</div>
+        <ul class="exlist">
+          <li>Hoy <b>he trabajado</b> mucho.<span>Hoje trabalhei muito.</span></li>
+          <li>Esta semana <b>hemos hecho</b> dos clases.<span>Esta semana fizemos duas aulas.</span></li>
+          <li>¿<b>Has visto</b> mis gafas?<span>Você viu meus óculos?</span></li>
+          <li>Todavía no <b>he escrito</b> el correo.<span>Ainda não escrevi o e-mail.</span></li>
+          <li>Nunca <b>he comido</b> paella.<span>Nunca comi paella.</span></li>
+        </ul>
+      </div>
+
+      <div class="th-block">
+        <div class="callout">
+          💡 <b>Atenção:</b> o particípio <b>não muda</b> (ella ha <b>comido</b>, não "comida") e nada entra entre haber e o particípio: <b>lo he hecho</b>. Na América Latina se usa mais o indefinido: "Hoy <b>trabajé</b> mucho".
+        </div>
+      </div>
+    </div>
+
+    <!-- PLUSCUAMPERFECTO THEORY -->
+    <div id="thPlus" class="thx hidden">
+      <p class="th-intro">O <b>pretérito pluscuamperfecto</b> é o "passado do passado": uma ação que aconteceu <b>antes de outra</b> ação passada. Equivale ao "eu tinha feito / havia feito".</p>
+
+      <div class="th-block">
+        <div class="th-title">Fórmula</div>
+        <div class="formula"><span class="chip">HABER (imperfecto)</span><span class="arrow">+</span><span class="chip">PARTICIPIO</span><span class="arrow">→</span><span class="res">había cerr<u>ado</u></span></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Haber en imperfecto</div>
+        <table class="ttable">
+          <thead><tr><th>Pron.</th><th>haber</th><th>ejemplo</th></tr></thead>
+          <tbody>
+            <tr><th>yo</th><td><em>había</em></td><td>había hablado</td></tr>
+            <tr><th>tú / vos</th><td><em>habías</em></td><td>habías comido</td></tr>
+            <tr><th>él / ella / usted</th><td><em>había</em></td><td>había vivido</td></tr>
+            <tr><th>nosotros</th><td><em>habíamos</em></td><td>habíamos leído</td></tr>
+            <tr><th>vosotros</th><td><em>habíais</em></td><td>habíais visto</td></tr>
+            <tr><th>ellos / ustedes</th><td><em>habían</em></td><td>habían roto</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Una acción anterior a otra</div>
+        <div class="timeline">
+          <div class="tl-line"></div>
+          <span class="tl-end" style="left:0">PASADO</span>
+          <span class="tl-end" style="right:0">AHORA</span>
+          <div class="tl-pt up" style="left:22%;color:var(--plum)"><i></i><b>1º había cerrado</b></div>
+          <div class="tl-pt dn" style="left:58%;color:var(--green)"><i></i><b>2º llegué</b></div>
+          <div class="tl-pt up" style="left:96%;color:var(--ink)"><i></i></div>
+        </div>
+        <ul class="exlist" style="margin-top:6px">
+          <li>Cuando llegué a la tienda, ya <b>había cerrado</b>.<span>Quando cheguei na loja, ela já tinha fechado.</span></li>
+        </ul>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Marcadores temporales</div>
+        <div class="chips">
+          <span>ya</span><span>todavía no</span><span>antes</span><span>nunca antes</span><span>cuando</span><span>porque</span><span>hasta ese momento</span>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Ejemplos</div>
+        <ul class="exlist">
+          <li>Cuando me di cuenta, el perro ya <b>había manchado</b> todo.<span>Quando percebi, o cachorro já tinha sujado tudo.</span></li>
+          <li>Cuando llegué a la estación, el tren ya <b>había salido</b>.<span>Quando cheguei na estação, o trem já tinha saído.</span></li>
+          <li>No pude entrar porque <b>había perdido</b> las llaves.<span>Não consegui entrar porque tinha perdido as chaves.</span></li>
+          <li>Ella me dijo que ya <b>había hecho</b> la tarea.<span>Ela me disse que já tinha feito a tarefa.</span></li>
+          <li>Nunca <b>había visto</b> el mar antes de ese viaje.<span>Eu nunca tinha visto o mar antes daquela viagem.</span></li>
+        </ul>
+      </div>
+
+      <div class="th-block">
+        <div class="callout">
+          💡 <b>Dica:</b> os particípios são os mesmos do <b>perfecto</b> (hecho, dicho, visto, puesto, roto…). Só muda o haber: <b>he</b> hablado → <b>había</b> hablado. E atenção: vosotros = <b>habíais</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- FUTURO THEORY -->
+    <div id="thFut" class="thx hidden">
+      <p class="th-intro">O <b>futuro simple</b> fala de planos, previsões e promessas. É o tempo mais fácil: pega o <b>infinitivo inteiro</b> e soma a terminação — a mesma para -AR, -ER e -IR.</p>
+
+      <div class="th-block">
+        <div class="th-title">Fórmula</div>
+        <div class="formula"><span class="chip">INFINITIVO</span><span class="arrow">+</span><span class="chip">-é, -ás, -á…</span><span class="arrow">→</span><span class="res">hablar<u>é</u></span></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Conjugación regular</div>
+        <table class="ttable">
+          <thead><tr><th>Pron.</th><th>amar</th><th>comer</th><th>vivir</th></tr></thead>
+          <tbody>
+            <tr><th>yo</th><td>amar<em>é</em></td><td>comer<em>é</em></td><td>vivir<em>é</em></td></tr>
+            <tr><th>tú / vos</th><td>amar<em>ás</em></td><td>comer<em>ás</em></td><td>vivir<em>ás</em></td></tr>
+            <tr><th>él / ella / usted</th><td>amar<em>á</em></td><td>comer<em>á</em></td><td>vivir<em>á</em></td></tr>
+            <tr><th>nosotros</th><td>amar<em>emos</em></td><td>comer<em>emos</em></td><td>vivir<em>emos</em></td></tr>
+            <tr><th>vosotros</th><td>amar<em>éis</em></td><td>comer<em>éis</em></td><td>vivir<em>éis</em></td></tr>
+            <tr><th>ellos / ustedes</th><td>amar<em>án</em></td><td>comer<em>án</em></td><td>vivir<em>án</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Los 12 irregulares (cambia la raíz)</div>
+        <div class="rulecards">
+          <div class="rulecard"><span class="lab">sem vogal</span><span class="desc">poder → <span class="end">podr</span>emos · saber → <span class="end">sabr</span>éis · querer → <span class="end">querr</span>é · haber → <span class="end">habr</span>á · caber → <span class="end">cabr</span>éis</span></div>
+          <div class="rulecard"><span class="lab">vogal → d</span><span class="desc">tener → <span class="end">tendr</span>é · venir → <span class="end">vendr</span>ás · poner → <span class="end">pondr</span>á · valer → <span class="end">valdr</span>án · salir → <span class="end">saldr</span>é</span></div>
+          <div class="rulecard"><span class="lab">especiais</span><span class="desc">decir → <span class="end">dir</span>án · hacer → <span class="end">har</span>emos</span></div>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Otras formas de futuro</div>
+        <div class="uso"><span class="ic">🏃</span><div><div class="ut">IR A + infinitivo · futuro mais imediato</div><div class="ux">Mañana <em>voy a desayunar</em> tostadas.</div><div class="upt">voy a · vas a · va a · vamos a · vais a · van a</div></div></div>
+        <div class="uso"><span class="ic">📌</span><div><div class="ut">Presente + marcador temporal</div><div class="ux">Mañana <em>desayuno</em> tostadas.</div><div class="upt">Muito parecido ao "ir a"; precisa do marcador (mañana…) para soar futuro.</div></div></div>
+        <div class="uso"><span class="ic">💭</span><div><div class="ut">PENSAR + infinitivo · intenção</div><div class="ux">Mañana <em>pienso desayunar</em> tostadas.</div><div class="upt">Expressa a intenção de fazer algo no futuro.</div></div></div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Marcadores temporales</div>
+        <div class="chips">
+          <span>mañana</span><span>pasado mañana</span><span>la semana que viene</span><span>el próximo año</span><span>dentro de dos días</span><span>algún día</span><span>en el futuro</span>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <div class="th-title">Ejemplos · mis metas</div>
+        <ul class="exlist">
+          <li><b>Viajaré</b> más y <b>conoceré</b> nuevos lugares.<span>Vou viajar mais e conhecer lugares novos.</span></li>
+          <li><b>Tendré</b> más experiencia en mi trabajo.<span>Terei mais experiência no meu trabalho.</span></li>
+          <li><b>Pasaré</b> más tiempo con mi familia.<span>Passarei mais tempo com a minha família.</span></li>
+          <li><b>Saldré</b> a tomar el sol y <b>haré</b> muchos entrenamientos de pádel.<span>Vou sair para tomar sol e fazer muitos treinos de padel.</span></li>
+          <li><b>Sabré</b> hablar perfectamente español.<span>Saberei falar espanhol perfeitamente.</span></li>
+        </ul>
+      </div>
+
+      <div class="th-block">
+        <div class="callout">
+          💡 <b>Haber impessoal</b> fica no singular, como "hay": <b>habrá</b> días complicados (não "habrán"). E os irregulares mantêm a mesma raiz em todas as pessoas: tendré, tendrás, tendrá, tendremos…
+        </div>
       </div>
     </div>
   </section>
@@ -960,8 +1327,8 @@ const INDEF = [
   {inf:"gustar", tr:"gostar", rule:"Regular -AR", c:{yo:"gusté", tu:"gustaste", el:"gustó", nos:"gustamos", vos:"gustasteis", ellos:"gustaron"}},
   {inf:"olvidar", tr:"esquecer", rule:"Regular -AR", c:{yo:"olvidé", tu:"olvidaste", el:"olvidó", nos:"olvidamos", vos:"olvidasteis", ellos:"olvidaron"}},
   {inf:"descubrir", tr:"descobrir", rule:"Regular -ER/-IR", c:{yo:"descubrí", tu:"descubriste", el:"descubrió", nos:"descubrimos", vos:"descubristeis", ellos:"descubrieron"}},
-  {inf:"sugerir", tr:"sugerir", rule:"Irregular", c:{yo:"sugerí", tu:"sugeriste", el:"sugirió", nos:"sugerimos", vos:"sugeristeis", ellos:"sugirieron"}},
-  {inf:"reír", tr:"rir", rule:"Irregular", c:{yo:"reí", tu:"reíste", el:"rió", nos:"reímos", vos:"reísteis", ellos:"rieron"}},
+  {inf:"sugerir", tr:"sugerir", rule:"-IR e→i (3ª pers.)", c:{yo:"sugerí", tu:"sugeriste", el:"sugirió", nos:"sugerimos", vos:"sugeristeis", ellos:"sugirieron"}},
+  {inf:"reír", tr:"rir", rule:"-IR e→i (3ª pers.)", c:{yo:"reí", tu:"reíste", el:"rio", nos:"reímos", vos:"reísteis", ellos:"rieron"}},
   {inf:"cocinar", tr:"cozinhar", rule:"Regular -AR", c:{yo:"cociné", tu:"cocinaste", el:"cocinó", nos:"cocinamos", vos:"cocinasteis", ellos:"cocinaron"}},
   {inf:"limpiar", tr:"limpar", rule:"Regular -AR", c:{yo:"limpié", tu:"limpiaste", el:"limpió", nos:"limpiamos", vos:"limpiasteis", ellos:"limpiaron"}},
   {inf:"contar", tr:"contar", rule:"Regular -AR", c:{yo:"conté", tu:"contaste", el:"contó", nos:"contamos", vos:"contasteis", ellos:"contaron"}},
@@ -980,7 +1347,7 @@ const INDEF = [
   {inf:"caminar", tr:"caminhar", rule:"Regular -AR", c:{yo:"caminé", tu:"caminaste", el:"caminó", nos:"caminamos", vos:"caminasteis", ellos:"caminaron"}},
   {inf:"andar", tr:"andar", rule:"Pretérito grave", c:{yo:"anduve", tu:"anduviste", el:"anduvo", nos:"anduvimos", vos:"anduvisteis", ellos:"anduvieron"}},
   {inf:"manejar", tr:"dirigir", rule:"Regular -AR", c:{yo:"manejé", tu:"manejaste", el:"manejó", nos:"manejamos", vos:"manejasteis", ellos:"manejaron"}},
-  {inf:"conducir", tr:"dirigir", rule:"Pretérito grave", c:{yo:"conduje", tu:"condujiste", el:"condujo", nos:"condujimos", vos:"condujisteis", ellos:"condujeron"}},
+  {inf:"conducir", tr:"dirigir", rule:"-UCIR → J (todas)", c:{yo:"conduje", tu:"condujiste", el:"condujo", nos:"condujimos", vos:"condujisteis", ellos:"condujeron"}},
   {inf:"pagar", tr:"pagar", rule:"Irregular -car/-gar/-zar", c:{yo:"pagué", tu:"pagaste", el:"pagó", nos:"pagamos", vos:"pagasteis", ellos:"pagaron"}},
   {inf:"cobrar", tr:"cobrar", rule:"Regular -AR", c:{yo:"cobré", tu:"cobraste", el:"cobró", nos:"cobramos", vos:"cobrasteis", ellos:"cobraron"}},
   {inf:"gastar", tr:"gastar", rule:"Regular -AR", c:{yo:"gasté", tu:"gastaste", el:"gastó", nos:"gastamos", vos:"gastasteis", ellos:"gastaron"}},
@@ -1005,19 +1372,19 @@ const INDEF = [
   {inf:"invitar", tr:"convidar", rule:"Regular -AR", c:{yo:"invité", tu:"invitaste", el:"invitó", nos:"invitamos", vos:"invitasteis", ellos:"invitaron"}},
   {inf:"visitar", tr:"visitar", rule:"Regular -AR", c:{yo:"visité", tu:"visitaste", el:"visitó", nos:"visitamos", vos:"visitasteis", ellos:"visitaron"}},
   {inf:"llorar", tr:"chorar", rule:"Regular -AR", c:{yo:"lloré", tu:"lloraste", el:"lloró", nos:"lloramos", vos:"llorasteis", ellos:"lloraron"}},
-  {inf:"sonreír", tr:"sorrir", rule:"Irregular", c:{yo:"sonreí", tu:"sonreíste", el:"sonrió", nos:"sonreímos", vos:"sonreísteis", ellos:"sonrieron"}},
+  {inf:"sonreír", tr:"sorrir", rule:"-IR e→i (3ª pers.)", c:{yo:"sonreí", tu:"sonreíste", el:"sonrió", nos:"sonreímos", vos:"sonreísteis", ellos:"sonrieron"}},
   {inf:"nadar", tr:"nadar", rule:"Regular -AR", c:{yo:"nadé", tu:"nadaste", el:"nadó", nos:"nadamos", vos:"nadasteis", ellos:"nadaron"}},
   {inf:"descansar", tr:"descansar", rule:"Regular -AR", c:{yo:"descansé", tu:"descansaste", el:"descansó", nos:"descansamos", vos:"descansasteis", ellos:"descansaron"}},
   {inf:"despertar", tr:"acordar", rule:"Regular -AR", c:{yo:"desperté", tu:"despertaste", el:"despertó", nos:"despertamos", vos:"despertasteis", ellos:"despertaron"}},
   {inf:"desayunar", tr:"tomar café da manhã", rule:"Regular -AR", c:{yo:"desayuné", tu:"desayunaste", el:"desayunó", nos:"desayunamos", vos:"desayunasteis", ellos:"desayunaron"}},
   {inf:"almorzar", tr:"almoçar", rule:"Irregular -car/-gar/-zar", c:{yo:"almorcé", tu:"almorzaste", el:"almorzó", nos:"almorzamos", vos:"almorzasteis", ellos:"almorzaron"}},
   {inf:"cenar", tr:"jantar", rule:"Regular -AR", c:{yo:"cené", tu:"cenaste", el:"cenó", nos:"cenamos", vos:"cenasteis", ellos:"cenaron"}},
-  {inf:"producir", tr:"produzir", rule:"Pretérito grave", c:{yo:"produje", tu:"produjiste", el:"produjo", nos:"produjimos", vos:"produjisteis", ellos:"produjeron"}},
-  {inf:"destruir", tr:"destruir", rule:"Regular -ER/-IR", c:{yo:"destruí", tu:"destruiste", el:"destruyó", nos:"destruimos", vos:"destruisteis", ellos:"destruyeron"}},
-  {inf:"incluir", tr:"incluir", rule:"Regular -ER/-IR", c:{yo:"incluí", tu:"incluiste", el:"incluyó", nos:"incluimos", vos:"incluisteis", ellos:"incluyeron"}},
-  {inf:"excluir", tr:"excluir", rule:"Regular -ER/-IR", c:{yo:"excluí", tu:"excluiste", el:"excluyó", nos:"excluimos", vos:"excluisteis", ellos:"excluieron"}},
-  {inf:"traducir", tr:"traduzir", rule:"Pretérito grave", c:{yo:"traduje", tu:"tradujiste", el:"tradujo", nos:"tradujimos", vos:"tradujisteis", ellos:"tradujeron"}},
-  {inf:"reducir", tr:"reduzir", rule:"Pretérito grave", c:{yo:"reduje", tu:"redujiste", el:"redujo", nos:"redujimos", vos:"redujisteis", ellos:"redujeron"}},
+  {inf:"producir", tr:"produzir", rule:"-UCIR → J (todas)", c:{yo:"produje", tu:"produjiste", el:"produjo", nos:"produjimos", vos:"produjisteis", ellos:"produjeron"}},
+  {inf:"destruir", tr:"destruir", rule:"Doble vocal (3ª pers. → y)", c:{yo:"destruí", tu:"destruiste", el:"destruyó", nos:"destruimos", vos:"destruisteis", ellos:"destruyeron"}},
+  {inf:"incluir", tr:"incluir", rule:"Doble vocal (3ª pers. → y)", c:{yo:"incluí", tu:"incluiste", el:"incluyó", nos:"incluimos", vos:"incluisteis", ellos:"incluyeron"}},
+  {inf:"excluir", tr:"excluir", rule:"Doble vocal (3ª pers. → y)", c:{yo:"excluí", tu:"excluiste", el:"excluyó", nos:"excluimos", vos:"excluisteis", ellos:"excluyeron"}},
+  {inf:"traducir", tr:"traduzir", rule:"-UCIR → J (todas)", c:{yo:"traduje", tu:"tradujiste", el:"tradujo", nos:"tradujimos", vos:"tradujisteis", ellos:"tradujeron"}},
+  {inf:"reducir", tr:"reduzir", rule:"-UCIR → J (todas)", c:{yo:"reduje", tu:"redujiste", el:"redujo", nos:"redujimos", vos:"redujisteis", ellos:"redujeron"}},
   {inf:"ofrecer", tr:"oferecer", rule:"Regular -ER/-IR", c:{yo:"ofrecí", tu:"ofreciste", el:"ofreció", nos:"ofrecimos", vos:"ofrecisteis", ellos:"ofrecieron"}},
   {inf:"crecer", tr:"crescer", rule:"Regular -ER/-IR", c:{yo:"crecí", tu:"creciste", el:"creció", nos:"crecimos", vos:"crecisteis", ellos:"crecieron"}},
   {inf:"nacer", tr:"nascer", rule:"Regular -ER/-IR", c:{yo:"nací", tu:"naciste", el:"nació", nos:"nacimos", vos:"nacisteis", ellos:"nacieron"}},
@@ -1030,8 +1397,8 @@ const INDEF = [
   {inf:"meter", tr:"colocar", rule:"Regular -ER/-IR", c:{yo:"metí", tu:"metiste", el:"metió", nos:"metimos", vos:"metisteis", ellos:"metieron"}},
   {inf:"permitir", tr:"permitir", rule:"Regular -ER/-IR", c:{yo:"permití", tu:"permitiste", el:"permitió", nos:"permitimos", vos:"permitisteis", ellos:"permitieron"}},
   {inf:"decidir", tr:"decidir", rule:"Regular -ER/-IR", c:{yo:"decidí", tu:"decidiste", el:"decidió", nos:"decidimos", vos:"decidisteis", ellos:"decidieron"}},
-  {inf:"preferir", tr:"preferir", rule:"Irregular", c:{yo:"preferí", tu:"preferiste", el:"prefirió", nos:"preferimos", vos:"preferisteis", ellos:"prefirieron"}},
-  {inf:"competir", tr:"competir", rule:"Irregular", c:{yo:"competí", tu:"competiste", el:"compitió", nos:"competimos", vos:"competisteis", ellos:"compitieron"}},
+  {inf:"preferir", tr:"preferir", rule:"-IR e→i (3ª pers.)", c:{yo:"preferí", tu:"preferiste", el:"prefirió", nos:"preferimos", vos:"preferisteis", ellos:"prefirieron"}},
+  {inf:"competir", tr:"competir", rule:"-IR e→i (3ª pers.)", c:{yo:"competí", tu:"competiste", el:"compitió", nos:"competimos", vos:"competisteis", ellos:"compitieron"}},
   {inf:"asistir", tr:"assistir/comparecer", rule:"Regular -ER/-IR", c:{yo:"asistí", tu:"asististe", el:"asistió", nos:"asistimos", vos:"asististeis", ellos:"asistieron"}},
   {inf:"sufrir", tr:"sofrer", rule:"Regular -ER/-IR", c:{yo:"sufrí", tu:"sufriste", el:"sufrió", nos:"sufrimos", vos:"sufristeis", ellos:"sufrieron"}},
   {inf:"discutir", tr:"discutir", rule:"Regular -ER/-IR", c:{yo:"discutí", tu:"discutiste", el:"discutió", nos:"discutimos", vos:"discutisteis", ellos:"discutieron"}},
@@ -1051,8 +1418,35 @@ const INDEF = [
   {inf:"importar", tr:"importar", rule:"Regular -AR", c:{yo:"importé", tu:"importaste", el:"importó", nos:"importamos", vos:"importasteis", ellos:"importaron"}},
   {inf:"faltar", tr:"faltar", rule:"Regular -AR", c:{yo:"falté", tu:"faltaste", el:"faltó", nos:"faltamos", vos:"faltasteis", ellos:"faltaron"}},
   {inf:"sobrar", tr:"sobrar", rule:"Regular -AR", c:{yo:"sobré", tu:"sobraste", el:"sobró", nos:"sobramos", vos:"sobrasteis", ellos:"sobraron"}},
-  {inf:"caber", tr:"caber", rule:"Pretérito grave", c:{yo:"cupe", tu:"cupiste", el:"cupo", nos:"cupimos", vos:"cupisteis", ellos:"cupieron"}},
-  {inf:"escoger", tr:"escolher", rule:"Regular -ER/-IR", c:{yo:"escogí", tu:"escogiste", el:"escogió", nos:"escogimos", vos:"escogisteis", ellos:"escogieron"}}
+  {inf:"caber", tr:"caber", rule:"Saber/Caber → P", c:{yo:"cupe", tu:"cupiste", el:"cupo", nos:"cupimos", vos:"cupisteis", ellos:"cupieron"}},
+  {inf:"escoger", tr:"escolher", rule:"Regular -ER/-IR", c:{yo:"escogí", tu:"escogiste", el:"escogió", nos:"escogimos", vos:"escogisteis", ellos:"escogieron"}},
+  // do resumo "Verbos irregulares del pasado" + verbos que só estavam no presente
+  {inf:"hablar", tr:"falar", rule:"Regular -AR", c:{yo:"hablé", tu:"hablaste", el:"habló", nos:"hablamos", vos:"hablasteis", ellos:"hablaron"}},
+  {inf:"estudiar", tr:"estudar", rule:"Regular -AR", c:{yo:"estudié", tu:"estudiaste", el:"estudió", nos:"estudiamos", vos:"estudiasteis", ellos:"estudiaron"}},
+  {inf:"llamar", tr:"chamar / ligar", rule:"Regular -AR", c:{yo:"llamé", tu:"llamaste", el:"llamó", nos:"llamamos", vos:"llamasteis", ellos:"llamaron"}},
+  {inf:"comprar", tr:"comprar", rule:"Regular -AR", c:{yo:"compré", tu:"compraste", el:"compró", nos:"compramos", vos:"comprasteis", ellos:"compraron"}},
+  {inf:"viajar", tr:"viajar", rule:"Regular -AR", c:{yo:"viajé", tu:"viajaste", el:"viajó", nos:"viajamos", vos:"viajasteis", ellos:"viajaron"}},
+  {inf:"aprender", tr:"aprender", rule:"Regular -ER", c:{yo:"aprendí", tu:"aprendiste", el:"aprendió", nos:"aprendimos", vos:"aprendisteis", ellos:"aprendieron"}},
+  {inf:"resolver", tr:"resolver", rule:"Regular -ER", c:{yo:"resolví", tu:"resolviste", el:"resolvió", nos:"resolvimos", vos:"resolvisteis", ellos:"resolvieron"}},
+  {inf:"valer", tr:"valer", rule:"Regular -ER", c:{yo:"valí", tu:"valiste", el:"valió", nos:"valimos", vos:"valisteis", ellos:"valieron"}},
+  {inf:"abrir", tr:"abrir", rule:"Regular -IR", c:{yo:"abrí", tu:"abriste", el:"abrió", nos:"abrimos", vos:"abristeis", ellos:"abrieron"}},
+  {inf:"cubrir", tr:"cobrir", rule:"Regular -IR", c:{yo:"cubrí", tu:"cubriste", el:"cubrió", nos:"cubrimos", vos:"cubristeis", ellos:"cubrieron"}},
+  {inf:"ver", tr:"ver", rule:"Irregular (vi, vio sem tilde)", c:{yo:"vi", tu:"viste", el:"vio", nos:"vimos", vos:"visteis", ellos:"vieron"}},
+  {inf:"dormir", tr:"dormir", rule:"-IR o→u (3ª pers.)", c:{yo:"dormí", tu:"dormiste", el:"durmió", nos:"dormimos", vos:"dormisteis", ellos:"durmieron"}},
+  {inf:"morir", tr:"morrer", rule:"-IR o→u (3ª pers.)", c:{yo:"morí", tu:"moriste", el:"murió", nos:"morimos", vos:"moristeis", ellos:"murieron"}},
+  {inf:"sentir", tr:"sentir", rule:"-IR e→i (3ª pers.)", c:{yo:"sentí", tu:"sentiste", el:"sintió", nos:"sentimos", vos:"sentisteis", ellos:"sintieron"}},
+  {inf:"pedir", tr:"pedir", rule:"-IR e→i (3ª pers.)", c:{yo:"pedí", tu:"pediste", el:"pidió", nos:"pedimos", vos:"pedisteis", ellos:"pidieron"}},
+  {inf:"seguir", tr:"seguir", rule:"-IR e→i (3ª pers.)", c:{yo:"seguí", tu:"seguiste", el:"siguió", nos:"seguimos", vos:"seguisteis", ellos:"siguieron"}},
+  {inf:"elegir", tr:"escolher / eleger", rule:"-IR e→i (3ª pers.)", c:{yo:"elegí", tu:"elegiste", el:"eligió", nos:"elegimos", vos:"elegisteis", ellos:"eligieron"}},
+  {inf:"vestir", tr:"vestir", rule:"-IR e→i (3ª pers.)", c:{yo:"vestí", tu:"vestiste", el:"vistió", nos:"vestimos", vos:"vestisteis", ellos:"vistieron"}},
+  {inf:"mentir", tr:"mentir", rule:"-IR e→i (3ª pers.)", c:{yo:"mentí", tu:"mentiste", el:"mintió", nos:"mentimos", vos:"mentisteis", ellos:"mintieron"}},
+  {inf:"repetir", tr:"repetir", rule:"-IR e→i (3ª pers.)", c:{yo:"repetí", tu:"repetiste", el:"repitió", nos:"repetimos", vos:"repetisteis", ellos:"repitieron"}},
+  {inf:"servir", tr:"servir", rule:"-IR e→i (3ª pers.)", c:{yo:"serví", tu:"serviste", el:"sirvió", nos:"servimos", vos:"servisteis", ellos:"sirvieron"}},
+  {inf:"introducir", tr:"introduzir", rule:"-UCIR → J (todas)", c:{yo:"introduje", tu:"introdujiste", el:"introdujo", nos:"introdujimos", vos:"introdujisteis", ellos:"introdujeron"}},
+  {inf:"influir", tr:"influenciar", rule:"Doble vocal (3ª pers. → y)", c:{yo:"influí", tu:"influiste", el:"influyó", nos:"influimos", vos:"influisteis", ellos:"influyeron"}},
+  {inf:"concluir", tr:"concluir", rule:"Doble vocal (3ª pers. → y)", c:{yo:"concluí", tu:"concluiste", el:"concluyó", nos:"concluimos", vos:"concluisteis", ellos:"concluyeron"}},
+  {inf:"contribuir", tr:"contribuir", rule:"Doble vocal (3ª pers. → y)", c:{yo:"contribuí", tu:"contribuiste", el:"contribuyó", nos:"contribuimos", vos:"contribuisteis", ellos:"contribuyeron"}},
+  {inf:"huir", tr:"fugir", rule:"Doble vocal (3ª pers. → y)", c:{yo:"hui", tu:"huiste", el:"huyó", nos:"huimos", vos:"huisteis", ellos:"huyeron"}}
 ];
 
 // Gerundio (infinitivo -> gerundio)
@@ -1430,6 +1824,81 @@ const PRES = [
   {inf:"escoger", tr:"escolher", rule:"Irregular yo", c:{yo:"escojo", tu:"escoges", el:"escoge", nos:"escogemos", vos:"escogéis", ellos:"escogen"}}
 ];
 
+/* ============ NOVOS TEMPOS (gerados a partir dos mesmos verbos) ============
+   Imperfecto, Futuro, Pretérito perfecto e Pluscuamperfecto seguem regras muito
+   regulares, então são gerados por código a partir da lista de verbos do app
+   (INDEF + PRES), com as exceções escritas à mão abaixo. Mesmo formato dos
+   outros tempos: {inf, tr, rule, c:{yo,tu,el,nos,vos,ellos}, alt?} */
+const PK = ["yo","tu","el","nos","vos","ellos"];
+const BASE = (()=>{ const m=new Map(); [...INDEF, ...PRES].forEach(v=>{ if(!m.has(v.inf)) m.set(v.inf,{inf:v.inf,tr:v.tr}); }); return [...m.values()]; })();
+const asIR = inf => inf.replace(/ír$/,"ir");            // oír, reír, sonreír
+const endOf = inf => asIR(inf).slice(-2);               // "ar" | "er" | "ir"
+const stemOf = inf => asIR(inf).slice(0,-2);
+const mk = fn => Object.fromEntries(PK.map((k,i)=>[k, fn(i,k)]));
+
+// --- Pretérito imperfecto: só 3 irregulares ---
+const IMP_IRR = {
+  ser:["era","eras","era","éramos","erais","eran"],
+  ir: ["iba","ibas","iba","íbamos","ibais","iban"],
+  ver:["veía","veías","veía","veíamos","veíais","veían"]
+};
+const IMP_AR = ["aba","abas","aba","ábamos","abais","aban"];
+const IMP_ERIR = ["ía","ías","ía","íamos","íais","ían"];
+const IMP = BASE.map(v=>{
+  if(IMP_IRR[v.inf]) return {...v, rule:"Irregular (ser · ir · ver)", c:mk(i=>IMP_IRR[v.inf][i])};
+  const ar = endOf(v.inf)==="ar";
+  return {...v, rule: ar?"Regular -AR (-aba)":"Regular -ER/-IR (-ía)", c:mk(i=>stemOf(v.inf)+(ar?IMP_AR:IMP_ERIR)[i])};
+});
+
+// --- Futuro simple: infinitivo + -é… / 12 raízes irregulares ---
+const FUT_END = ["é","ás","á","emos","éis","án"];
+const FUT_STEM = {tener:"tendr",venir:"vendr",poner:"pondr",poder:"podr",saber:"sabr",decir:"dir",querer:"querr",
+  haber:"habr",hacer:"har",caber:"cabr",valer:"valdr",salir:"saldr",mantener:"mantendr"};
+const FUT = BASE.map(v=>{
+  const irr = FUT_STEM[v.inf];
+  return {...v, rule: irr? "Irregular (raíz "+irr+"-)" : "Regular (infinitivo + é)", reg: asIR(v.inf), c:mk(i=>(irr||asIR(v.inf))+FUT_END[i])};
+});
+
+// --- Participios (do infográfico "Los participios regulares e irregulares") ---
+const PART_IRR = {abrir:"abierto",cubrir:"cubierto",descubrir:"descubierto",morir:"muerto",
+  hacer:"hecho",deshacer:"deshecho",decir:"dicho",poner:"puesto",exponer:"expuesto",oponer:"opuesto",
+  volver:"vuelto",devolver:"devuelto",resolver:"resuelto",ver:"visto",prever:"previsto",
+  escribir:"escrito",describir:"descrito",romper:"roto"};
+const PART_DOUBLE = {imprimir:["impreso","imprimido"], freír:["frito","freído"], proveer:["provisto","proveído"]};
+function partReg(inf){
+  const st = stemOf(inf), e = endOf(inf);
+  if(e==="ar") return st+"ado";
+  return st + (/[aeo]$/.test(st) ? "ído" : "ido");       // leer → leído, oír → oído
+}
+function participio(inf){ return PART_IRR[inf] || (PART_DOUBLE[inf]||[])[0] || partReg(inf); }
+const HABER_PRES = ["he","has","ha","hemos","habéis","han"];
+const HABER_IMP  = ["había","habías","había","habíamos","habíais","habían"];
+const compound = haber => BASE.map(v=>{
+  const p = participio(v.inf), dbl = PART_DOUBLE[v.inf];
+  const rule = PART_IRR[v.inf] ? "Participio irregular ("+p+")" : dbl ? "Doble participio ("+dbl.join(" / ")+")" : "Participio regular ("+p+")";
+  const out = {...v, rule, part:p, partWrong: (PART_IRR[v.inf]? partReg(v.inf): null), c:mk(i=>haber[i]+" "+p)};
+  if(dbl) out.alt = mk(i=>[haber[i]+" "+dbl[1]]);
+  return out;
+});
+const PERF = compound(HABER_PRES);
+const PLUS = compound(HABER_IMP);
+
+// Mapa central de tempos (rótulo do card, cor, fonte de dados)
+const TENSES = {
+  pres: {label:"presente",              short:"Presente",    color:"var(--iris)",  dk:"var(--iris-dk)",  src:()=>PRES},
+  indef:{label:"pretérito indefinido",  short:"Indefinido",  color:"var(--iris)",  dk:"var(--iris-dk)",  src:()=>INDEF},
+  imp:  {label:"pretérito imperfecto",  short:"Imperfecto",  color:"var(--rose)",  dk:"var(--rose-dk)",  bg:"rgba(225,75,90,.15)", src:()=>IMP},
+  perf: {label:"pretérito perfecto",    short:"Perfecto",    color:"var(--green)", dk:"var(--green-dk)", bg:"rgba(21,128,61,.15)", src:()=>PERF},
+  plus: {label:"pluscuamperfecto",      short:"Pluscuamp.",  color:"var(--plum)",  dk:"var(--plum-dk)",  bg:"rgba(162,28,175,.15)", src:()=>PLUS},
+  fut:  {label:"futuro simple",         short:"Futuro",      color:"var(--sky)",   dk:"var(--sky-dk)",   bg:"rgba(3,105,161,.15)", src:()=>FUT},
+  ger:  {label:"gerundio",              short:"Gerundio",    color:"var(--teal)",  dk:"var(--teal-dk)",  src:()=>GER}
+};
+// Verbos "interessantes" (irregulares) aparecem com mais frequência nos tempos novos
+const isSpecial = (kind,v) =>
+  kind==="imp"  ? !!IMP_IRR[v.inf] :
+  kind==="fut"  ? !!FUT_STEM[v.inf] :
+  (kind==="perf"||kind==="plus") ? !!(PART_IRR[v.inf]||PART_DOUBLE[v.inf]) : false;
+
 /* ============ STATE ============ */
 const cfg = {tense:"indef", mode:"type", len:10};
 let deck=[], idx=0, hearts=5, streak=0, bestStreak=0, xp=0, correct=0, answered=false, hints=3;
@@ -1504,7 +1973,7 @@ function buildScoreHTML(rows){
   return rows.slice(0,20).map((r,i)=>{
     const rankClass = i===0?"gold":i===1?"silver":i===2?"bronze":"";
     const rankText = medals[i]||(i+1)+"º";
-    const tenseLabel = {pres:"Presente",indef:"Indefinido",ger:"Gerundio",mix:"Misto"}[r.tense]||"";
+    const tenseLabel = r.tense==="mix" ? "Misto" : (TENSES[r.tense]?.short||"");
     const streakTxt = r.bestStreak ? ` · 🔥${r.bestStreak}` : "";
     return `<div class="sb-row">
       <div class="sb-rank ${rankClass}">${rankText}</div>
@@ -1560,8 +2029,8 @@ function getTheorySnippet(it){
     const r = ruleMap[it.rule]||{label:it.rule, ex:it.verb+" → <b>"+it.ans+"</b>"};
     return `<div class="snip-rule">${r.label}</div><div class="snip-ger">${it.verb} → <b>${it.ans}</b> &nbsp;·&nbsp; ${r.ex}</div>`;
   }
-  // Para presente e indefinido: mostra conjugação completa do verbo
-  const src = it.kind==="pres" ? PRES : INDEF;
+  // Para os tempos conjugados: mostra conjugação completa do verbo
+  const src = TENSES[it.kind].src();
   const v = src.find(x=>x.inf===it.verb);
   if(!v) return `<div class="snip-rule">${it.rule}</div><div class="snip-ger">→ <b>${it.ans}</b></div>`;
   const c = v.c;
@@ -1593,11 +2062,30 @@ function buildDeck(){
   const pushGer = ()=> shuffle([...GER]).forEach(v=>{
     items.push({kind:"ger", verb:v.inf, tr:v.tr, rule:v.rule, ans:v.g});
   });
+  // tempos novos: irregulares entram 3x no sorteio (com pronomes diferentes)
+  const pushNew = kind => TENSES[kind].src().forEach(v=>{
+    const reps = isSpecial(kind,v) ? 3 : 1;
+    for(let r=0;r<reps;r++){
+      const p = PRON[(Math.random()*PRON.length)|0];
+      items.push({kind, verb:v.inf, tr:v.tr, rule:v.rule, pron:p, ans:v.c[p.k], alt:(v.alt&&v.alt[p.k])||[]});
+    }
+  });
   if(want==="pres") pushPres();
   else if(want==="indef") pushIndef();
   else if(want==="ger") pushGer();
-  else { pushPres(); pushIndef(); pushGer(); }
+  else if(TENSES[want]) pushNew(want);
+  else {
+    // Misto: sorteia o mesmo número de cartas de cada tempo, para nenhum dominar
+    const per = Math.ceil(cfg.len/7)+1, all=[];
+    const take = fn => { items=[]; fn(); shuffle(items); all.push(...items.slice(0,per)); };
+    take(pushPres); take(pushIndef); take(pushGer);
+    ["imp","perf","plus","fut"].forEach(k=>take(()=>pushNew(k)));
+    items = all;
+  }
   shuffle(items);
+  // evita a mesma pergunta (verbo + pessoa + tempo) duas vezes na rodada
+  const seen = new Set();
+  items = items.filter(it=>{ const key=it.kind+it.verb+(it.pron?it.pron.k:""); if(seen.has(key)) return false; seen.add(key); return true; });
   return items.slice(0, cfg.len);
 }
 
@@ -1663,19 +2151,21 @@ function closeTheory(){
   $("#"+theoryFrom).classList.remove("hidden");
   $(".content").scrollTop=0;
 }
+const THEORY_TABS = {pres:["thPres","p"], indef:["thIndef","i"], ger:["thGer","g"],
+  imp:["thImp","x"], perf:["thPerf","x"], plus:["thPlus","x"], fut:["thFut","x"]};
 function switchTheoryTab(tab){
-  document.querySelectorAll(".tab-btn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tab===tab ? "true":"false"));
+  if(!THEORY_TABS[tab]) tab="indef";
+  document.querySelectorAll("#theory .tab-btn").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tab===tab ? "true":"false"));
   const th=$("#theory");
-  $("#thPres").classList.add("hidden");
-  $("#thIndef").classList.add("hidden");
-  $("#thGer").classList.add("hidden");
-  th.classList.remove("i","g","p");
-  if(tab==="pres"){ th.classList.add("p"); $("#thPres").classList.remove("hidden"); }
-  else if(tab==="ger"){ th.classList.add("g"); $("#thGer").classList.remove("hidden"); }
-  else { th.classList.add("i"); $("#thIndef").classList.remove("hidden"); }
+  Object.values(THEORY_TABS).forEach(([id])=>$("#"+id).classList.add("hidden"));
+  th.classList.remove("i","g","p","x");
+  const [id,cls]=THEORY_TABS[tab];
+  th.classList.add(cls); $("#"+id).classList.remove("hidden");
+  const btn=document.querySelector('#theory .tab-btn[data-tab="'+tab+'"]');
+  if(btn) btn.scrollIntoView({block:"nearest",inline:"center"});
   $(".content").scrollTop=0;
 }
-function tenseTab(t){ return t==="ger"?"ger": t==="pres"?"pres":"indef"; }
+function tenseTab(t){ return THEORY_TABS[t] ? t : "indef"; }
 $("#theoryBtn").addEventListener("click",()=>openTheory("start", tenseTab(cfg.tense)));
 $("#theoryBtn2").addEventListener("click",()=>openTheory("end", tenseTab(cfg.tense)));
 $("#scoreBoardBtn").addEventListener("click",()=>openScoreboard("start"));
@@ -1705,7 +2195,7 @@ document.querySelectorAll("[data-sbmode]").forEach(btn=>{
   });
 });
 $("#thBack").addEventListener("click",closeTheory);
-document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>switchTheoryTab(b.dataset.tab)));
+document.querySelectorAll("#theory .tab-btn").forEach(b=>b.addEventListener("click",()=>switchTheoryTab(b.dataset.tab)));
 
 function resetStats(){
   hearts=5;streak=0;bestStreak=0;xp=0;correct=0;missed=[];idx=0;hints=3;
@@ -1745,8 +2235,15 @@ function renderCard(){
 
   // pronoun / prompt label
   const card=$("#card");
-  card.classList.remove("ger-target","pres-target");
-  if(it.kind==="pres"){
+  card.classList.remove("ger-target","pres-target","x-target");
+  if(["imp","perf","plus","fut"].includes(it.kind)){
+    const T = TENSES[it.kind];
+    card.style.setProperty("--tc",T.color); card.style.setProperty("--tc-dk",T.dk); card.style.setProperty("--tc-bg",T.bg);
+    $("#plabel").innerHTML='Conjuga en <span style="color:'+T.color+';font-weight:900">'+T.label+'</span>';
+    $("#pronWrap").classList.remove("hidden");
+    $("#pron").textContent=it.pron.label;
+    card.classList.add("x-target");
+  } else if(it.kind==="pres"){
     $("#plabel").innerHTML='Conjuga en <span style="color:var(--iris);font-weight:900">presente</span>';
     $("#pronWrap").classList.remove("hidden");
     $("#pron").textContent=it.pron.label;
@@ -1787,8 +2284,9 @@ function checkType(it){
   const val=f.value;
   if(!norm(val)) { f.focus(); return; }
   answered=true; f.disabled=true;
-  const exact = norm(val)===norm(it.ans);
-  const close = !exact && stripA(val)===stripA(it.ans);
+  const accepted = [it.ans, ...(it.alt||[])];            // ex.: "he impreso" ou "he imprimido"
+  const exact = accepted.some(a=>norm(val)===norm(a));
+  const close = !exact && accepted.some(a=>stripA(val)===stripA(a));
   if(exact){ good(it); }
   else if(close){ goodAccent(it,val); }
   else { bad(it,val); }
@@ -1796,6 +2294,36 @@ function checkType(it){
 
 /* ----- distractors: always SAME verb, different conjugations ----- */
 function sameVerbDistractors(it){
+  if(["imp","perf","plus","fut"].includes(it.kind)){
+    // 1 erro "típico" do mesmo verbo + outras pessoas do mesmo tempo
+    const v = TENSES[it.kind].src().find(x=>x.inf===it.verb);
+    const i = PK.indexOf(it.pron.k);
+    const bad = [...(it.alt||[]), it.ans].map(stripA);
+    const typical = [];
+    const ind = INDEF.find(x=>x.inf===it.verb);           // confusão com o indefinido (mesma pessoa)
+    const ger = GER.find(x=>x.inf===it.verb);
+    if(it.kind==="perf"||it.kind==="plus"){
+      const own = it.kind==="perf"? HABER_PRES : HABER_IMP, other = it.kind==="perf"? HABER_IMP : HABER_PRES;
+      typical.push(other[i]+" "+v.part);                   // he ↔ había
+      if(v.partWrong) typical.push(own[i]+" "+v.partWrong, own[i]+" "+v.partWrong); // "he abrido" (mais provável)
+      else if(ger) typical.push(own[i]+" "+ger.g);          // "he hablando"
+    }
+    if(it.kind==="fut"){
+      if(FUT_STEM[it.verb]) typical.push(v.reg+FUT_END[i], v.reg+FUT_END[i]); // "teneré"
+      if(ind) typical.push(ind.c[it.pron.k]);
+    }
+    if(it.kind==="imp"){
+      if(ind) typical.push(ind.c[it.pron.k]);
+      const st=stemOf(it.verb);
+      if(!IMP_IRR[it.verb]) typical.push(st+(endOf(it.verb)==="ar"?IMP_ERIR:IMP_AR)[i]);   // terminação trocada
+    }
+    const others = shuffle(PK.map(k=>v.c[k]).filter((f,j)=>j!==i));
+    const out=[];
+    const add = s => { if(s && !bad.includes(stripA(s)) && !out.some(o=>stripA(o)===stripA(s))) out.push(s); };
+    add(shuffle(typical)[0]);
+    others.forEach(add);
+    return out.slice(0,3);
+  }
   if(it.kind==="pres"){
     const v = PRES.find(x=>x.inf===it.verb);
     let forms = v ? Object.values(v.c) : [];
@@ -1971,7 +2499,7 @@ function endGame(){
   } else if(acc>=90){
     $("#endEmoji").textContent="🏆";
     $("#endTitle").textContent="¡Excelente, "+nome+"!";
-    $("#endSub").textContent="Dominando presente, pasado y gerundio.";
+    $("#endSub").textContent= cfg.tense==="mix" ? "Dominando todos los tiempos." : "Dominando el "+TENSES[cfg.tense].label+".";
   } else if(acc>=60){
     $("#endEmoji").textContent="🎉";
     $("#endTitle").textContent="¡Buena ronda, "+nome+"!";
@@ -1990,7 +2518,8 @@ function endGame(){
     uniq.slice(0,8).forEach(m=>{
       const row=document.createElement("div"); row.className="mi";
       const left = m.kind==="ger"? (m.verb+" (gerundio)") : (m.pron.label+" · "+m.verb);
-      row.innerHTML="<span>"+left+"</span><b>"+m.ans+"</b>";
+      const tag = (cfg.tense==="mix" && m.kind!=="ger") ? '<span class="tag">'+TENSES[m.kind].short+'</span>' : "";
+      row.innerHTML="<span>"+left+tag+"</span><b>"+m.ans+"</b>";
       ml.appendChild(row);
     });
   } else { mw.classList.add("hidden"); }
